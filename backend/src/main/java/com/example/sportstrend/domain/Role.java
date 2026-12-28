@@ -1,5 +1,5 @@
 package com.example.sportstrend.domain;
 
-public class Role {
+public enum Role {
     ADMIN, EDITOR, USER
 }
