@@ -6,10 +6,12 @@ import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.Instant;
 
+@Entity
+@Table(name = "users")
 public class User {
 
     @Id
-    @GeneratedValue
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @Column(nullable = false, unique = true)
@@ -18,11 +20,11 @@ public class User {
     @Column(nullable = false)
     private String passwordHash;
 
-    @Column
+    @Column(nullable = false, length = 50)
     private String displayName;
 
     @Enumerated(EnumType.STRING)
-    @Column
+    @Column(nullable = false, length = 20)
     private Role role;
 
     @Column(nullable = false)
